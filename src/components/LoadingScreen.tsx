@@ -27,9 +27,15 @@ export default function LoadingScreen() {
                         {/* Circular Logo Container */}
                         <motion.div
                             initial={{ scale: 0.8, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            transition={{ duration: 1, ease: "easeOut" }}
-                            className="relative w-40 h-40 rounded-full border-2 border-primary/30 bg-zinc-900/50 backdrop-blur-sm shadow-2xl shadow-primary/10 overflow-hidden flex items-center justify-center p-4"
+                            animate={{
+                                scale: [1, 1.05, 1],
+                                opacity: 1
+                            }}
+                            transition={{
+                                scale: { duration: 4, repeat: Infinity, ease: "easeInOut" },
+                                opacity: { duration: 1, ease: "easeOut" }
+                            }}
+                            className="relative w-40 h-40 rounded-full border-2 border-primary/30 bg-zinc-900/50 backdrop-blur-sm shadow-2xl shadow-primary/10 overflow-hidden flex items-center justify-center p-4 aspect-square flex-shrink-0"
                         >
                             <div className="relative w-full h-full rounded-full overflow-hidden">
                                 <Image

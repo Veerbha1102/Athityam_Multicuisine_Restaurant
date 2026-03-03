@@ -86,15 +86,18 @@ export default function Home() {
       {/* Footer */}
       <footer className="py-20 bg-zinc-950 border-t border-white/5 relative">
         <div className="container mx-auto px-6 text-center">
-          <div className="flex flex-col items-center gap-6 mb-12">
-            <div className="relative w-20 h-20 rounded-full border border-primary/30 bg-zinc-900/50 flex items-center justify-center p-2.5 overflow-hidden">
+          <motion.div
+            whileHover={{ scale: 1.1 }}
+            className="flex flex-col items-center gap-6 mb-12"
+          >
+            <div className="relative w-20 h-20 rounded-full border border-primary/30 bg-zinc-900/50 flex items-center justify-center p-2.5 overflow-hidden aspect-square shadow-xl shadow-black/20">
               <div className="relative w-full h-full rounded-full overflow-hidden">
                 <Image src="/logo.png" alt="Atithyam Logo" fill className="object-contain" />
               </div>
             </div>
             <h2 className="text-xl md:text-3xl font-serif tracking-widest text-white uppercase px-4">Atithyam Multicuisine Restaurant</h2>
             <p className="text-primary text-xs tracking-[0.4em] uppercase">A Tradition of Taste</p>
-          </div>
+          </motion.div>
           <div className="flex justify-center gap-8 mb-12">
             {[
               { name: 'Instagram', url: 'https://instagram.com/atithyam' },

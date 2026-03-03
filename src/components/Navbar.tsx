@@ -30,13 +30,18 @@ export default function Navbar() {
                 }`}
         >
             <div className="container mx-auto px-6 flex items-center justify-between">
-                {/* Logo Section */}
                 <div className="flex items-center gap-3">
-                    <div className="relative w-12 h-12 rounded-full border border-primary/50 bg-zinc-900/50 flex items-center justify-center p-1.5 overflow-hidden">
+                    <motion.div
+                        initial={{ rotate: -10, scale: 0.9, opacity: 0 }}
+                        animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                        transition={{ duration: 1, ease: "easeOut" }}
+                        whileHover={{ scale: 1.1, rotate: 5 }}
+                        className="relative w-12 h-12 rounded-full border border-primary/50 bg-zinc-900/50 flex items-center justify-center p-1.5 overflow-hidden flex-shrink-0 aspect-square shadow-lg shadow-black/20"
+                    >
                         <div className="relative w-full h-full rounded-full overflow-hidden">
                             <Image src="/logo.png" alt="Logo" fill className="object-contain" />
                         </div>
-                    </div>
+                    </motion.div>
                     <span className="text-xl font-serif tracking-wider font-bold text-white hidden lg:block uppercase">
                         Atithyam Multicuisine Restaurant
                     </span>
