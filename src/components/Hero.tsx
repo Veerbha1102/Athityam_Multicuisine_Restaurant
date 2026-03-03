@@ -1,30 +1,55 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
+
+const HERO_IMAGES = [
+    "/hero-1.png", "/hero-2.png", "/hero-3.png", "/hero-4.png", "/hero-5.png",
+    "/hero-6.png", "/hero-7.png", "/hero-8.png", "/hero-9.png", "/hero-10.png"
+];
 
 export default function Hero() {
+    const [currentImg, setCurrentImg] = useState(0);
     const containerRef = useRef(null);
     const { scrollYProgress } = useScroll({
         target: containerRef,
         offset: ["start start", "end start"],
     });
 
-    const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
+    const scale = useTransform(scrollYProgress, [0, 1], [1, 1.2]);
     const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setCurrentImg((prev) => (prev + 1) % HERO_IMAGES.length);
+        }, 5000);
+        return () => clearInterval(timer);
+    }, []);
+
     return (
-        <section ref={containerRef} className="relative h-screen w-full overflow-hidden flex items-center">
-            <motion.div style={{ y, opacity }} className="absolute inset-0 z-0">
-                <Image
-                    src="/hero-biryani.png"
-                    alt="Premium Biryani"
-                    fill
-                    className="object-cover brightness-[0.4]"
-                    priority
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-secondary via-transparent to-secondary/50" />
+        <section ref={containerRef} className="relative h-[100svh] w-full overflow-hidden flex items-center">
+            <motion.div style={{ opacity }} className="absolute inset-0 z-0">
+                <AnimatePresence mode="popLayout">
+                    <motion.div
+                        key={currentImg}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 2 }}
+                        style={{ scale }}
+                        className="absolute inset-0"
+                    >
+                        <Image
+                            src={HERO_IMAGES[currentImg]}
+                            alt="Atithyam Multicuisine Experience"
+                            fill
+                            className="object-cover brightness-[0.35]"
+                            priority
+                        />
+                    </motion.div>
+                </AnimatePresence>
+                <div className="absolute inset-0 bg-gradient-to-t from-secondary via-transparent to-black/40" />
             </motion.div>
 
             <div className="container mx-auto px-6 relative z-10">
